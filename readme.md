@@ -52,7 +52,6 @@ npm run chain
 # 3. Deploy the ZyncToken contract (new terminal)
 npm run deploy
 # Copy the printed address into .env as ZYNC_TOKEN_ADDRESS
-
 # 4. Start the app
 npm run dev
 # → http://localhost:3000
