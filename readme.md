@@ -34,6 +34,9 @@ npm run compile
 # 3. Run existing tests
 npm run test:contracts
 ```
+# 4. Start the app
+npm run dev
+# → http://localhost:3000
 
 ### Running the full project (optional)
 
