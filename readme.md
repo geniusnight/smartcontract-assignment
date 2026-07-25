@@ -171,3 +171,44 @@ You are also evaluated on:
   - What you would improve or finish given more time
 - Verify `npm install` → `npm run compile` → `npm run test:contracts` passes on a clean checkout
 - If you ran the full app, confirm `npm run chain` → `npm run deploy` → `npm run dev` works end-to-end
+
+
+
+
+###### My Submision (Armin) 
+
+How to compile and run tests
+
+npm install
+npm run compile
+npm run test:contracts
+
+Tests live in `contracts/test/` and Hardhat picks up every file in that
+folder automatically — no need to run files individually
+
+
+### Security assumptions & known limitations
+
+- `ZyncVesting` supports one vesting schedule per beneficiary address.
+  Creating a second schedule for the same address reverts.
+- `ZyncVesting` relies on the admin funding the contract (`fund()`) with
+  enough tokens before creating schedules — this is checked on-chain, but
+  there's no guarantee the admin funds it before beneficiaries expect it!
+  that's an operational trust assumption, not enforced by the contract
+- `mintWithEth()` requires the owner to keep `mintPriceWei` in sync with
+  the real ETH price manually — no oracle or automatic adjustment
+- Reentrancy is handled with OpenZeppelin's `ReentrancyGuard` plus
+  checks-effects-interactions ordering (state updated before external
+  calls) on both `mintWithEth` and `ZyncVesting.release()`
+- All admin functions use OpenZeppelin's `Ownable` (single owner, no
+  multisig or timelock). In production this should likely be upgraded to
+  a multisig or timelock-controlled address.
+
+### What I'd improve given more time
+
+- Support multiple concurrent vesting schedules per beneficiary
+- Add an admin function to cancel/revoke an unvested schedule
+- Add fuzz/property-based tests for the vesting math
+- Move owner-controlled functions behind a multisig or timelock
+
+

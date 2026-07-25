@@ -15,13 +15,13 @@
     "chain": "npx hardhat node --config contracts/hardhat.config.cjs",
     "deploy": "npx hardhat run contracts/scripts/deploy.cjs --network localhost --config contracts/hardhat.config.cjs",
     "compile": "npx hardhat compile --config contracts/hardhat.config.cjs",
-    "test:contracts": "npx hardhat compile --config contracts/hardhat.config.cjs && npx hardhat test --config contracts/hardhat.config.cjs && npm run dev",
+    "test:contracts": "npx hardhat compile --config contracts/hardhat.config.cjs && npx hardhat test --config contracts/hardhat.config.cjs ",
     "dev": "npm run dev -w zync-client",
     "start": "npm run start -w zync-client",
     "client:build": "npm run build -w zync-client"
   },
   "dependencies": {
-    "@openzeppelin/contracts": "^5.0.2",
+    "@openzeppelin/contracts": "^5.6.1",
     "klinecharts": "^10.0.0-beta1",
     "lightweight-charts": "^5.1.0",
     "next": "14.2.33",
@@ -41,8 +41,8 @@
     "hardhat": "^2.22.0",
     "postcss": "^8.5.10",
     "simple-icons": "^14.15.0",
-    "tailwindcss": "^3.4.17",
     "tailwind-motionkit": "^1.0.3",
+    "tailwindcss": "^3.4.17",
     "typescript": "~5.6.3"
   }
 }
